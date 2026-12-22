@@ -224,9 +224,9 @@
     transition: border-top-color 0.25s ease, background 0.3s ease,
                 transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
   }
-  .quest-log a.quest:nth-child(1) { animation-delay:1.05s; }
-  .quest-log a.quest:nth-child(2) { animation-delay:1.15s; }
-  .quest-log a.quest:nth-child(3) { animation-delay:1.25s; }
+  .quest-log .quest:nth-child(1) { animation-delay:1.05s; }
+  .quest-log .quest:nth-child(2) { animation-delay:1.15s; }
+  .quest-log .quest:nth-child(3) { animation-delay:1.25s; }
 
   .quest:hover {
     border-top-color:var(--gold);
@@ -259,16 +259,16 @@
   }
   .quest:hover .quest-marker { color:var(--gold); transform:translateY(-3px); }
 
-  .quest.cv { border-top-color:var(--green); background:rgba(26,77,46,0.08); }
-  .quest.cv .quest-icon { background:rgba(58,181,106,0.08); color:var(--green-bright); }
-  .quest.cv:hover {
+  .quest.contact { border-top-color:var(--green); background:rgba(26,77,46,0.08); }
+  .quest.contact .quest-icon { background:rgba(58,181,106,0.08); color:var(--green-bright); }
+  .quest.contact:hover {
     border-top-color:var(--green-bright); background:rgba(26,77,46,0.17);
     box-shadow:0 14px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(58,181,106,0.2);
   }
-  .quest.cv:hover .quest-icon {
+  .quest.contact:hover .quest-icon {
     filter:drop-shadow(0 0 10px rgba(58,181,106,0.65)); background:rgba(58,181,106,0.18);
   }
-  .quest.cv:hover .quest-marker { color:var(--green-bright); }
+  .quest.contact:hover .quest-marker { color:var(--green-bright); }
 
   .quest.codex { border-top-color:var(--ember); background:rgba(139,58,58,0.08); }
   .quest.codex .quest-icon { background:rgba(212,98,47,0.1); color:var(--ember-bright); }
@@ -467,11 +467,11 @@
 
   @media (max-width:860px) {
     .quest-log { grid-template-columns:1fr 1fr; }
-    .quest-log a.quest:last-child { grid-column:1 / -1; }
+    .quest-log .quest:last-child { grid-column:1 / -1; }
   }
   @media (max-width:600px) {
     .quest-log { grid-template-columns:1fr; }
-    .quest-log a.quest:last-child { grid-column:auto; }
+    .quest-log .quest:last-child { grid-column:auto; }
   }
   @media (max-width:480px) {
     .sheet { padding:44px 24px 32px; }
@@ -487,6 +487,27 @@
       display:none;
     }
   }
+
+  button.quest { font:inherit; width:100%; min-width:0; }
+  #contact {
+    margin:auto; width:min(460px,94vw); max-height:92dvh; padding:clamp(18px,5vw,32px);
+    background:#151c26; color:var(--parchment); border:1px solid var(--gold);
+    box-shadow:0 18px 80px #000b, inset 0 0 0 5px #151c26, inset 0 0 0 6px #c9a96140;
+  }
+  #contact::backdrop { background:#060a10da; }
+  #contact h2 { font:600 25px Cinzel,serif; color:var(--gold-bright); }
+  #contact label { display:block; margin-top:14px; font:16px Spectral,serif; }
+  #contact :is(input,select,textarea) {
+    display:block; width:100%; margin-top:4px; padding:10px; font:16px system-ui;
+    background:var(--void); color:var(--parchment); border:1px solid var(--steel);
+  }
+  #contact textarea { resize:vertical; }
+  #contact :focus-visible, button.contact:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  #contact button { cursor:pointer; color:var(--gold-bright); background:none; border:none; }
+  #contact .close { float:right; font-size:26px; width:36px; }
+  #contact .send { width:100%; font:600 16px Cinzel,serif; padding:12px; background:var(--gold-bright); color:var(--void); }
+  #contact .send:disabled { opacity:.6; cursor:wait; }
+  #contact p { margin:12px 0; line-height:1.4; }
 </style>
 </head>
 <body>
@@ -644,8 +665,8 @@
         <span class="quest-marker">↗</span>
       </a>
 
-      <!-- CV — staff raises, spell bolt fires out -->
-      <a class="quest cv" href="https://www.youtube.com/watch?v=xvFZjo5PgG0" target="_blank" rel="noopener" aria-label="Download CV">
+      <!-- Contact — staff raises, spell bolt fires out -->
+      <button class="quest contact" type="button" aria-haspopup="dialog" aria-controls="contact">
         <div class="weapon-layer" aria-hidden="true">
           <svg viewBox="0 0 200 160" fill="none" preserveAspectRatio="none">
             <defs>
@@ -686,19 +707,82 @@
           </svg>
         </div>
         <span class="quest-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h20v14H2z M2 5l10 8L22 5"/></svg>
         </span>
         <span class="quest-text">
-          <span class="quest-label">Claim the Scroll</span>
-          <span class="quest-sub">Download CV — PDF</span>
+          <span class="quest-label">Contact Me</span>
+          <span class="quest-sub">Send a message</span>
         </span>
-        <span class="quest-marker">↓</span>
-      </a>
+        <span class="quest-marker">✧</span>
+      </button>
 
     </nav>
     <footer>Website infrastructure built with Terraform · Deployed from GitHub Actions · Hosted on AWS · Music: "Medieval Happy" via TuneTank</footer>
   </section>
 </main>
+
+<dialog id="contact" aria-labelledby="contact-title">
+  <button type="button" class="close" aria-label="Close contact form">×</button>
+  <h2 id="contact-title">Contact Me</h2>
+  <form method="post">
+    <label>Your name<input name="name" autocomplete="name" maxlength="80" required autofocus></label>
+    <label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+    <label>Reason for contact
+      <select name="reason" required>
+        <option value="">Choose a reason</option>
+        <option>Job opportunity</option>
+        <option>Project collaboration</option>
+        <option>Cyber security question</option>
+        <option>Networking</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <label>Message<textarea name="message" rows="4" maxlength="3000" required placeholder="What would you like to discuss?"></textarea></label>
+    <div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
+    <p role="status"></p>
+    <button class="send" type="submit">Send message</button>
+  </form>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector('#contact');
+  const form = dialog.querySelector('form');
+  const send = form.querySelector('.send');
+  const status = form.querySelector('[role=status]');
+  document.querySelector('button.contact').onclick = () => dialog.showModal();
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+    const data = Object.fromEntries(new FormData(form));
+    if (!data.name.trim() || !data.message.trim()) {
+      status.textContent = 'Please enter your name and a message.';
+      return;
+    }
+    const endpoint = '__CONTACT_ENDPOINT__';
+    if (!endpoint.startsWith('https://')) {
+      status.textContent = 'Email delivery is unavailable in this preview.';
+      return;
+    }
+    send.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const response = await fetch(endpoint, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(data), signal:AbortSignal.timeout(15000)
+      });
+      if (!response.ok || !(await response.json()).sent) throw new Error();
+      form.reset();
+      status.textContent = 'Thanks! Your message has been sent.';
+    } catch {
+      status.textContent = 'Delivery could not be confirmed. Please try again later or contact me on LinkedIn.';
+    } finally {
+      send.disabled = false;
+    }
+  };
+  form.oninput = () => { if (!send.disabled) status.textContent = ''; };
+})();
+</script>
 
 <audio id="bg-music" src="tunetank-medieval-happy-music-412790.mp3" loop preload="auto"></audio>
 <div id="music-hint">🏰 Click anywhere on the page to hear medieval ambiance music</div>

@@ -33,13 +33,17 @@ jobs:
 
       - name: Terraform Plan
         working-directory: terraform
-        run: terraform plan -out=tfplan
+        run: |
+          zip -X contact.zip contact.py
+          terraform plan -input=false -out=tfplan
 
       - name: Upload plan
         uses: actions/upload-artifact@v4
         with:
           name: tfplan
-          path: terraform/tfplan
+          path: |
+            terraform/tfplan
+            terraform/contact.zip
           retention-days: 1
 
   apply:
@@ -69,6 +73,17 @@ jobs:
           name: tfplan
           path: terraform
 
+      - name: Configure private contact address
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: |
+          : "${CONTACT_EMAIL:?Set the CONTACT_EMAIL repository secret}"
+          status=$(aws ses get-identity-verification-attributes --identities "$CONTACT_EMAIL" --query 'VerificationAttributes.*.VerificationStatus | [0]' --output text)
+          if [[ "$status" != Success && "$status" != Pending ]]; then
+            aws ses verify-email-identity --email-address "$CONTACT_EMAIL"
+          fi
+          aws ssm put-parameter --name /dom-website/contact-email --type SecureString --value "$CONTACT_EMAIL" --overwrite
+
       - name: Terraform Apply
         working-directory: terraform
         run: terraform apply tfplan
@@ -79,6 +94,12 @@ jobs:
         run: |
           echo "bucket_name=$(terraform output -raw s3_bucket_name)" >> "$GITHUB_OUTPUT"
           echo "distribution_id=$(terraform output -raw cloudfront_distribution_id)" >> "$GITHUB_OUTPUT"
+
+      - name: Connect contact form
+        run: |
+          endpoint=$(terraform -chdir=terraform output -raw contact_endpoint)
+          [[ "$endpoint" == https://*/contact ]]
+          sed -i "s|__CONTACT_ENDPOINT__|$endpoint|" index.html
 
       - name: Sync to S3
         run: |
